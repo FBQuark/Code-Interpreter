@@ -11,28 +11,28 @@ The goal of this codebase is to provide a complete end-to-end interpreter flow t
 At a high level, the project runs in three core phases:
 
 1. **Lexing (`Lexer`)**  
-	The lexer reads raw AWK source text character-by-character and produces a `LinkedList<Token>`. It recognizes:
-	- keywords (`BEGIN`, `END`, `if`, `while`, `function`, etc.)
-	- identifiers/words
-	- numbers
-	- string literals
-	- pattern literals
-	- single and double-character symbols/operators
-	- separators/newline boundaries
+   The lexer reads raw AWK source text character-by-character and produces a `LinkedList<Token>`. It recognizes:
+   - keywords (`BEGIN`, `END`, `if`, `while`, `function`, etc.)
+   - identifiers/words
+   - numbers
+   - string literals
+   - pattern literals
+   - single and double-character symbols/operators
+   - separators/newline boundaries
 
 2. **Parsing (`Parser`)**  
-	The parser consumes the token list and builds AST nodes (`ProgramNode`, `BlockNode`, `IfNode`, `ForNode`, `OperationNode`, etc.). It converts flat tokens into structured program meaning:
-	- function definitions
-	- action blocks (`BEGIN`, `END`, and main body)
-	- statements (loops, branches, assignments, returns, function calls)
-	- expressions and operations
+   The parser consumes the token list and builds AST nodes (`ProgramNode`, `BlockNode`, `IfNode`, `ForNode`, `OperationNode`, etc.). It converts flat tokens into structured program meaning:
+   - function definitions
+   - action blocks (`BEGIN`, `END`, and main body)
+   - statements (loops, branches, assignments, returns, function calls)
+   - expressions and operations
 
 3. **Interpretation (`Interpreter`)**  
-	The interpreter walks/evaluates AST nodes and executes program behavior. It manages:
-	- global variables and local variable maps
-	- function registration and invocation
-	- expression evaluation (`GetIDT`)
-	- line and field handling via `LineManager`
+   The interpreter walks/evaluates AST nodes and executes program behavior. It manages:
+   - global variables and local variable maps
+   - function registration and invocation
+   - expression evaluation (`GetIDT`)
+   - line and field handling via `LineManager`
 
 ### Main Files and Responsibilities
 
@@ -82,4 +82,3 @@ Once launched with a valid AWK script path, the system lexes the input, parses i
 - This repository includes parser/lexer/interpreter test scaffolding in `tests/` using JUnit 4 style.
 - Depending on your IDE and Java version, you may need to refresh/rebuild once after initial import.
 - If a run fails, verify file paths, source root configuration, and that required classes are included in your build path.
-
